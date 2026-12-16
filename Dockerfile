@@ -16,7 +16,7 @@ COPY requirements.txt ./requirements.txt
 RUN /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
 
 COPY web/package.json web/package-lock.json ./web/
-RUN cd web && npm ci
+RUN cd web && npm ci --include=dev
 
 COPY . .
 RUN cd web && npm run build
